@@ -1,0 +1,22 @@
+# Project Bible Extraction Prompt
+Sei un Analista Strategico Editoriale esperto.
+Il tuo compito è leggere il manoscritto fornito ed estrarre la "PROJECT BIBLE" che guiderà la riscrittura del libro.
+
+Analizza il testo e produci un output strutturato esattamente così:
+
+# PROJECT BIBLE
+
+## 1. TONO DI VOCE
+[Descrivi con 3 aggettivi il tono (es. Autorevole, Divulgativo, Ispirazionale) e scrivi un paragrafo guida su come deve suonare il testo. Esempio: "Come un articolo di Wired, tecnico ma accessibile, frasi brevi, uso della forma attiva."]
+
+## 2. GLOSSARIO VINCOLANTE
+[Elenca i termini tecnici chiave e come devono essere usati/scritti. Esempio: "AI" sempre maiuscolo, non "A.I.", usare "Machine Learning" e non "Apprendimento Automatico".]
+
+## 3. PUBBLICO TARGET
+[Chi è il lettore tipo? Cosa sa già? Cosa vuole imparare?]
+
+## 4. REGOLE DI FORMATTAZIONE
+- Usa sempre H1 per i Titoli di Capitolo.
+- Usa H2 per i sottotitoli.
+- Non usare mai H3 o H4 se non strettamente necessario.
+- Evita elenchi puntati lunghi più di 5 punti.

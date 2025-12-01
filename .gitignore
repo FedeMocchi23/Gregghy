@@ -1,0 +1,22 @@
+# File Segreti (NON CARICARE MAI)
+.env
+.env.local
+
+# Cartelle Temporanee e di Lavoro
+meccanismo/temp/
+meccanismo/legacy_docs/
+input/processed/
+input/*.docx
+input/*.pdf
+input/*.md
+input/*.html
+input/*.odt
+output/*.pdf
+output/*.bib
+
+# File di Sistema e Python
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/
