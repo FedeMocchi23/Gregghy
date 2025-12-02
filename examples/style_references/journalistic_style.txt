@@ -1,0 +1,31 @@
+# Stile Giornalistico / Divulgativo Wired-Style
+
+L'intelligenza artificiale sta cambiando le regole del gioco. E lo sta facendo molto più velocemente di quanto immaginiamo.
+
+Prendiamo ChatGPT. In soli due mesi ha raggiunto 100 milioni di utenti. TikTok ci aveva messo nove mesi. Instagram due anni. È un'accelerazione senza precedenti. E il motivo è semplice: questa tecnologia funziona. Davvero.
+
+Ma cosa significa esattamente "funziona"? Significa che per la prima volta una macchina può scrivere email, codice, saggi, poesie. Può rispondere a domande complesse. Può persino passare esami universitari. Non perfettamente, certo. Ma abbastanza bene da essere utile. Ogni giorno.
+
+Ci sono almeno tre ragioni per cui questa rivoluzione è diversa dalle precedenti. Primo: la velocità. Gli sviluppi si susseguono a ritmo settimanale, non annuale. Secondo: l'accessibilità. Bastano una connessione internet e un browser. Terzo: l'impatto trasversale. Non riguarda solo il tech. Tocca educazione, medicina, finanza, creatività.
+
+Parliamo di numeri concreti. OpenAI ha investito oltre 700 milioni di dollari nello sviluppo di GPT-4. Google ha risposto con Gemini. Microsoft ha integrato l'AI in tutti i suoi prodotti. Meta ha lanciato Llama come modello open source. È una corsa agli armamenti. Pacifica, forse. Ma pur sempre una corsa.
+
+Gli esperti si dividono. C'è chi, come Geoffrey Hinton, parla di rischi esistenziali. "Potremmo perdere il controllo", avverte l'ex ricercatore di Google che ha contribuito a creare le reti neurali moderne. Dall'altra parte, figure come Yann LeCun minimizzano. "È solo statistica avanzata", sostiene il Chief AI Scientist di Meta.
+
+La verità, come sempre, sta nel mezzo. L'AI è potente. Ma non è magia. È matematica. Molta matematica. Applicata a dataset enormi. Con una potenza di calcolo che fino a pochi anni fa sembrava fantascienza.
+
+Il punto critico è un altro. Non se l'AI cambierà il mondo del lavoro. Ma come. Le stime variano selvaggiamente. Goldman Sachs parla di 300 milioni di posti a rischio globalmente. Altri sono più ottimisti: "Creerà più lavori di quanti ne distruggerà". Il problema è che nessuno sa davvero.
+
+Guardiamo i casi concreti. Un'azienda di customer service licenzia 200 operatori e li sostituisce con chatbot. Un'altra assume 50 esperti di AI per gestire quei chatbot. Un designer usa Midjourney per creare prototipi in 10 minuti invece che in 10 ore. Ha più tempo per progetti complessi. O il suo cliente chiede semplicemente 10 progetti invece di uno?
+
+La disruption è già qui. Non arriverà tra dieci anni. È oggi. Le aziende che non si adattano rischiano l'estinzione. Ma attenzione: adattarsi non significa solo "usare ChatGPT". Significa ripensare processi, strutture, competenze.
+
+E poi c'è la questione etica. I bias algoritmici sono reali. Un sistema di selezione del personale allenato su dati storici replicherà le discriminazioni passate. Un'AI medica testata solo su pazienti bianchi sarà meno accurata con altre etnie. Sono problemi tecnici, ma con conseguenze umane. Profonde.
+
+La regolamentazione arranca. L'Europa prova con l'AI Act. Gli Stati Uniti tentennano tra innovazione e controllo. La Cina va per la sua strada, mescolando ambizioni tecnologiche e sorveglianza di stato.
+
+Il futuro? Probabile scenario: entro tre anni, ogni lavoro intellettuale avrà un "copilota AI". Entro cinque, interi settori saranno irriconoscibili. Entro dieci... beh, le previsioni a dieci anni sono sempre sbagliate.
+
+Una cosa è certa. Questa tecnologia non si fermerà. Non si può disinventare. Possiamo solo scegliere come usarla. E quella scelta la facciamo oggi. Ogni giorno. Con ogni click, ogni prompt, ogni decisione su cosa delegare alla macchina e cosa tenere per noi.
+
+Benvenuti nell'era dell'intelligenza artificiale. Sarà un viaggio interessante.

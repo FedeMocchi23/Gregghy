@@ -1,3 +1,8 @@
-google-generativeai
-python-dotenv
-pyyaml
+# Google Gemini AI API Client
+google-generativeai>=0.8.0
+
+# Environment Variables Management
+python-dotenv>=1.0.0
+
+# YAML Configuration (optional, for future features)
+pyyaml>=6.0

@@ -87,5 +87,7 @@ class Publisher:
             return pdf_path
         except FileNotFoundError:
             logger.error("Comando 'typst' non trovato. Installalo per generare il PDF.")
+            return None
         except subprocess.CalledProcessError as e:
             logger.error(f"Errore compilazione Typst: {e}")
+            return None

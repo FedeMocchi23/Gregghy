@@ -1,6 +1,7 @@
 # File Segreti (NON CARICARE MAI)
 .env
 .env.local
+.envy
 
 # Cartelle Temporanee e di Lavoro
 meccanismo/temp/
@@ -11,12 +12,38 @@ input/*.pdf
 input/*.md
 input/*.html
 input/*.odt
-output/*.pdf
-output/*.bib
+output/*/
+
+# File Auto-Generati
+meccanismo/project_bible.md
+
+# Python Environment
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
 
 # File di Sistema e Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
+.Python
 .DS_Store
 .vscode/
 .idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Logs
+*.log
+greg.log
