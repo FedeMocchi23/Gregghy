@@ -18,11 +18,12 @@ MEDIA_DIR = TEMP_DIR / "media"
 # Resource Directories
 PROMPTS_DIR = MECCANISMO_DIR / "prompts"
 TEMPLATES_DIR = MECCANISMO_DIR / "templates"
+STYLES_DIR = MECCANISMO_DIR / "styles"
 
 # Single Files
 PROJECT_BIBLE_PATH = MECCANISMO_DIR / "project_bible.md"
-STYLE_REFERENCE_PATH = MECCANISMO_DIR / "style_reference.txt"
-TEMPLATE_PATH = TEMPLATES_DIR / "template.typ"
+STYLE_REFERENCE_PATH = STYLES_DIR / "academic.txt"
+TEMPLATE_PATH = TEMPLATES_DIR / "book_chapter.typ"
 
 # AI Configuration
 DEFAULT_MODEL = "gemini-2.0-flash-exp"

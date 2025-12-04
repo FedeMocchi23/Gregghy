@@ -4,6 +4,8 @@ import logging
 import time
 import shutil
 import re # Import re aggiunto
+import yaml # Add import for yaml
+import io # Add import for io
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dotenv import load_dotenv
 
@@ -40,6 +42,30 @@ logging.basicConfig(
     datefmt=DATE_FORMAT
 )
 logger = logging.getLogger("GREG")
+
+def parse_frontmatter(md_content: str):
+    """
+    Parses YAML frontmatter from a Markdown string.
+    Returns (content_without_frontmatter, frontmatter_data).
+    """
+    frontmatter_data = {}
+    content = md_content
+
+    # Check if content starts with '---'
+    if content.startswith('---'):
+        parts = content.split('---', 2) # Split into at most 3 parts
+        if len(parts) > 2:
+            try:
+                frontmatter_str = parts[1]
+                frontmatter_data = yaml.safe_load(io.StringIO(frontmatter_str)) or {}
+                content = parts[2].strip()
+            except yaml.YAMLError as e:
+                logger.warning(f"Error parsing YAML frontmatter: {e}")
+                content = md_content # Fallback to original content if parsing fails
+
+    return content, frontmatter_data
+
+
 
 def process_chapter_worker(chapter, ai_client, bible_text, style_text):
     """
@@ -166,25 +192,49 @@ def finalize_project_folder(doc_title, pdf_path, temp_dir):
     return project_dir
 
 
-def process_single_document(input_file, ai, ingestor, splitter, publisher):
+def process_single_document(input_file, ai, ingestor, splitter):
     """Logica Core per processare un singolo file."""
     doc_title = get_title_from_filename(input_file)
     logger.info(f"--- Inizio Processo: {doc_title} ---")
 
     # 1. Conversione
     try:
-        raw_manuscript = ingestor.convert_to_markdown(input_file)
-        # Sovrascrivi file raw con versione pulita se necessario (per ora lasciamo raw)
+        raw_manuscript_path = ingestor.convert_to_markdown(input_file)
     except Exception as e:
         logger.error(f"Ingestion fallita: {e}")
         return False
 
-    full_text = raw_manuscript.read_text(encoding='utf-8')
+    full_text_with_frontmatter = raw_manuscript_path.read_text(encoding='utf-8')
+    content_without_frontmatter, frontmatter_data = parse_frontmatter(full_text_with_frontmatter)
+    
+    # Update raw_manuscript_path content to remove frontmatter for processing
+    raw_manuscript_path.write_text(content_without_frontmatter, encoding='utf-8')
+    full_text = content_without_frontmatter # Use cleaned text for further processing
+
+
+    # Determine style to use
+    selected_style_name = frontmatter_data.get("style", "academic")
+    actual_style_path = STYLES_DIR / f"{selected_style_name}.txt"
+    if not actual_style_path.exists():
+        logger.warning(f"Style '{selected_style_name}' not found. Using default: {STYLE_REFERENCE_PATH.name}")
+        actual_style_path = STYLE_REFERENCE_PATH
+    
+    style_text = actual_style_path.read_text(encoding='utf-8')
+    logger.info(f"Using style: {actual_style_path.name}")
+
+    # Determine template to use
+    selected_template_name = frontmatter_data.get("template", "book_chapter")
+    actual_template_path = TEMPLATES_DIR / f"{selected_template_name}.typ"
+    if not actual_template_path.exists():
+        logger.warning(f"Template '{selected_template_name}' not found. Using default: {TEMPLATE_PATH.name}")
+        actual_template_path = TEMPLATE_PATH
+    
+    logger.info(f"Using template: {actual_template_path.name}")
 
     # 2. Metadati & Bible
     prompt_meta = ai.load_prompt("metadata_extractor")
     
-    # Generazione Abstract
+    # Generazione Abstract (uses full_text, which now excludes frontmatter)
     logger.info("Generazione Abstract...")
 
     # STRATEGIA: Campiona INIZIO + METÀ + FINE del documento per avere visione completa
@@ -244,13 +294,11 @@ def process_single_document(input_file, ai, ingestor, splitter, publisher):
         if bible_text:
             PROJECT_BIBLE_PATH.write_text(bible_text, encoding='utf-8')
 
-    # Recupero Style
-    style_text = "Stile saggistico standard."
-    if STYLE_REFERENCE_PATH.exists():
-        style_text = STYLE_REFERENCE_PATH.read_text(encoding='utf-8')
+    # Recupero Style (this was previously hardcoded, now dynamically loaded)
+    # style_text is already determined above
 
     # 3. Splitting
-    chapters = splitter.split_markdown(raw_manuscript)
+    chapters = splitter.split_markdown(raw_manuscript_path) # Pass the path, splitter re-reads it
     if not chapters:
         logger.error("Nessun capitolo estratto.")
         return False
@@ -310,12 +358,14 @@ def process_single_document(input_file, ai, ingestor, splitter, publisher):
     # 7. Sanitize & Publish
     sanitize_image_paths(master_path, TEMP_DIR)
     
+    # Initialize publisher with the dynamically chosen template
+    publisher = Publisher(output_dir=str(TEMP_DIR), template_path=str(actual_template_path))
+    
     try:
         publisher.convert_to_typst(str(master_path))
         
         # Sanitize strings for Typst template injection
         safe_title = escape_typst_string(doc_title)
-        # safe_abstract = escape_typst_string(doc_abstract) 
         
         # MODIFICA: Passiamo abstract vuoto al template.
         # L'abstract è ora inserito direttamente nel testo (markdown) come "Capitolo 0",
@@ -374,7 +424,7 @@ def main():
         ai = AIClient(api_keys)
         ingestor = DocumentIngestor()
         splitter = ChapterSplitter(temp_dir=str(TEMP_DIR))
-        publisher = Publisher(output_dir=str(TEMP_DIR), template_path=str(TEMPLATE_PATH))
+        # Publisher is initialized later in process_single_document
         
     except Exception as e:
         logger.critical(f"Errore inizializzazione componenti: {e}")
@@ -393,7 +443,7 @@ def main():
         logger.info("Pulizia area di lavoro temporanea...")
         cleanup_temp()
         
-        success = process_single_document(input_file, ai, ingestor, splitter, publisher)
+        success = process_single_document(input_file, ai, ingestor, splitter) # Removed publisher here
         
         if success:
             # Archiviazione
